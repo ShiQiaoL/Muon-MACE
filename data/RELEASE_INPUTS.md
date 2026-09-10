@@ -37,12 +37,12 @@ they are kept out of Git because of their 207,573,905-byte combined size. MACE-O
 weights remain under a separate Academic Software License and are not part of
 that attachment. The hashes above cannot replace the actual files.
 
-Release v0.1.0 asset:
-`https://github.com/ShiQiaoL/Muon-MACE/releases/download/v0.1.0/muon-mace-selector-cache-v0.1.0.zip`
+Hugging Face mirror of the unchanged v0.1.0 cache:
+`https://huggingface.co/datasets/shiqiao123/Muon-MACE-data/resolve/c10dd8e36c6cc6040d90ef0636c2c459a4ef1ff8/muon-mace-selector-cache-v0.1.0.zip`
 (119,833,749 bytes; SHA-256
 `7aea8e19c79c13955957eee48d35f2fc18701cfc81b792a6fbe40c17ae638bf7`).
 
-The five small accepted output-index arrays are included in
-`data/selected_indices/` with a public manifest. They contain integer record
+The five accepted output-index arrays are included in the Hugging Face paper
+bundle under `data/selected_indices/` with a public manifest. They contain integer record
 identifiers only; they do not contain structures, energies, forces, or teacher
 predictions.

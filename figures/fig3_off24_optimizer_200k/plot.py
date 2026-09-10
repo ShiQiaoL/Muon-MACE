@@ -21,8 +21,9 @@ from common.plot_style import (
 )
 
 FIG_DIR = Path(__file__).resolve().parent
-DATA_DIR = FIG_DIR / "data"
-OUT_DIR = FIG_DIR / "out"
+from common.paths import figure_paths
+
+DATA_DIR, OUT_DIR = figure_paths(FIG_DIR.name)
 OPTIMIZER_ORDER = ["adamw", "schedulefree", "muon"]
 DISPLAY_NAMES = {"adamw": "AdamW", "schedulefree": "ScheduleFree", "muon": "Muon"}
 

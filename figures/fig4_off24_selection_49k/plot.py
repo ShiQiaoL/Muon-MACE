@@ -14,8 +14,10 @@ from common.plot_style import add_panel_label, apply_nature_style, clean_axis, f
 
 
 FIG_DIR = Path(__file__).resolve().parent
-DATA_PATH = FIG_DIR / "data" / "off24_49k_same_pool_seed123.csv"
-OUT_DIR = FIG_DIR / "out"
+from common.paths import figure_paths
+
+DATA_DIR, OUT_DIR = figure_paths(FIG_DIR.name)
+DATA_PATH = DATA_DIR / "off24_49k_same_pool_seed123.csv"
 METHOD_ORDER = [
     "random_within_pool",
     "representative_100_0",

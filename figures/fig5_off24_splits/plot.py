@@ -22,8 +22,9 @@ from common.plot_style import (
 )
 
 FIG_DIR = Path(__file__).resolve().parent
-DATA_DIR = FIG_DIR / "data"
-OUT_DIR = FIG_DIR / "out"
+from common.paths import figure_paths
+
+DATA_DIR, OUT_DIR = figure_paths(FIG_DIR.name)
 
 MODEL_ORDER = [
     "25k PCA stage-two",

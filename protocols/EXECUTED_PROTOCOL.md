@@ -92,8 +92,8 @@ This protocol records the executed implementation and the input lineage needed t
 
 ## Reproduction entry points
 
-- Selection implementation: `protocols/selectors/selection_core.py` and `build_r1_4_arms_local.py`.
-- Matched random arm: `protocols/selectors/build_random_within_pool_local.py`.
+- Selection implementation: `mace/tools/subset_selection/selection_core.py` and `build_r1_4_arms_local.py`.
+- Matched random arm: `mace/tools/subset_selection/build_random_within_pool_local.py`.
 - Retained MACE source: `mace/`; training and evaluation commands: `protocols/TRAINING.md` and `protocols/EVALUATION.md`.
-- Accepted numerical inputs: `results/paper/`; independent recomputation: `tools/verify_paper_results.py`.
+- Accepted numerical inputs: `results/paper/` inside the Hugging Face paper bundle; independent recomputation: `tools/verify_paper_results.py --data-root PATH`.
 - Frozen selector inputs and their release URL: `data/RELEASE_INPUTS.md`; exact five-arm verification: `tools/verify_selector_realization.py`.

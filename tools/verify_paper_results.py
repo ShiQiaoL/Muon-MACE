@@ -4,6 +4,7 @@
 from __future__ import annotations
 
 import csv
+import argparse
 import json
 import math
 import statistics
@@ -128,6 +129,13 @@ def verify_3bpa() -> dict[str, dict[str, float | int]]:
 
 
 def main() -> int:
+    global ROOT, PAPER
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--data-root", type=Path, required=True,
+                        help="extracted Hugging Face paper artifact directory")
+    args = parser.parse_args()
+    ROOT = args.data_root.resolve()
+    PAPER = ROOT / "results" / "paper"
     optimizer = verify_training_summary(
         "off24_200k_optimizer_rows.csv", "optimizer",
         "off24_200k_optimizer_summary.csv", "optimizer",

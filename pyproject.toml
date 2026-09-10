@@ -5,6 +5,10 @@ requires = [
 ]
 build-backend = "setuptools.build_meta"
 
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+markers = ["integration: real CPU train, checkpoint restart, CLI evaluation and ASE integration"]
+
 # Make isort compatible with black
 [tool.isort]
 profile = "black"

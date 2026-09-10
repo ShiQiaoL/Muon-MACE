@@ -1,9 +1,9 @@
 """Public, auditable helpers around the JMI Muon-MACE paper protocol.
 
 This module intentionally does not reimplement MACE training or the OFF24
-selector.  Training remains available through ``mace_run_train`` and
-preprocessing through ``mace_prepare_data``.  The selector sources under
-``protocols/selectors`` are the accepted research implementation.
+selector. Training remains available through ``mace_run_train`` and
+preprocessing through ``mace_prepare_data``. The executed selector is packaged
+under ``mace.tools.subset_selection``.
 """
 
 from __future__ import annotations
@@ -11,7 +11,6 @@ from __future__ import annotations
 import argparse
 import hashlib
 import json
-import sys
 from pathlib import Path
 
 import numpy as np
@@ -69,12 +68,8 @@ def deterministic_split(indices: np.ndarray, seed: int, validation_fraction: flo
 
 def _load_selector_state(input_dir: Path):
     """Load the frozen derived arrays needed by the accepted selector."""
-    selector_dir = Path(__file__).resolve().parents[2] / "protocols" / "selectors"
-    if not selector_dir.is_dir():
-        selector_dir = Path.cwd() / "protocols" / "selectors"
-    sys.path.insert(0, str(selector_dir))
-    import build_off24_subsets as selector
-    import selection_core as core
+    from mace.tools.subset_selection import build_off24_subsets as selector
+    from mace.tools.subset_selection import selection_core as core
 
     required = {
         "metadata": "full_metadata.npz",
@@ -104,11 +99,7 @@ def run_selection(*, input_dir: Path, mode: str, seed: int, target_size: int, ou
         raise ValueError("the published realization is fixed to --seed 123 and --target-size 49000")
     core, candidate, plan, paths = _load_selector_state(input_dir)
     if mode == "random_within_pool":
-        selector_dir = Path(__file__).resolve().parents[2] / "protocols" / "selectors"
-        if not selector_dir.is_dir():
-            selector_dir = Path.cwd() / "protocols" / "selectors"
-        sys.path.insert(0, str(selector_dir))
-        from build_random_within_pool_local import select_random_within_plan
+        from mace.tools.subset_selection.build_random_within_pool_local import select_random_within_plan
 
         indices, algorithm = select_random_within_plan(candidate, plan)
     else:
@@ -187,9 +178,9 @@ def write_selection_record(
             "duplicate_free": True,
         },
         "algorithm_source": (
-            "protocols/selectors/build_r1_4_arms_local.py"
+            "mace/tools/subset_selection/build_r1_4_arms_local.py"
             if mode != "random_within_pool"
-            else "protocols/selectors/build_random_within_pool_local.py"
+            else "mace/tools/subset_selection/build_random_within_pool_local.py"
         ),
         "note": "This command records and validates a completed selection; it does not alter selection algorithms.",
     }

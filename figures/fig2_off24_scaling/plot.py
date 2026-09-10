@@ -23,8 +23,9 @@ from common.plot_style import (
 )
 
 FIG_DIR = Path(__file__).resolve().parent
-DATA_DIR = FIG_DIR / "data"
-OUT_DIR = FIG_DIR / "out"
+from common.paths import figure_paths
+
+DATA_DIR, OUT_DIR = figure_paths(FIG_DIR.name)
 
 ENERGY_COLOR = OFF24_COLORS["200k PCA stage-two"]
 FORCE_COLOR = OFF24_COLORS["100k PCA stage-two"]

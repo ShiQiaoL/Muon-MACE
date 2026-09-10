@@ -1,6 +1,9 @@
 # Third-party data provenance
 
 The two evaluated data families have independent origins and licenses.
+Numerical/provenance JSON files referenced below reside in the Hugging Face
+paper-artifact bundle under their original `data/` paths; they are not tracked
+in the code repository. See `docs/REPRODUCIBILITY.md` for verified download.
 
 - The available 951,005-record molecular benchmark corpus is byte-identical
   to the Cambridge item “Research data supporting MACE-OFF23”, DOI

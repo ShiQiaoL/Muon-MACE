@@ -15,3 +15,13 @@ figures/*/out/
 *.h5
 *.xyz
 memory.md
+# Scientific data and weights are hosted on Hugging Face, not in Git.
+data/**/*.npy
+data/**/*.npz
+data/**/*.json
+data/*.json
+results/*.json
+results/paper/
+figures/*/data/
+tests/data/
+*.zip

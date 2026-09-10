@@ -5,14 +5,12 @@ from __future__ import annotations
 
 import argparse
 import json
-import sys
 from pathlib import Path
 
 import numpy as np
 
 
 REPOSITORY_ROOT = Path(__file__).resolve().parents[1]
-sys.path.insert(0, str(REPOSITORY_ROOT))
 
 from mace.cli.muon_protocol import (  # noqa: E402
     MODES,
@@ -28,14 +26,12 @@ def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--input", type=Path, required=True,
                         help="directory containing the six release-cache arrays")
-    parser.add_argument("--reference-dir", type=Path,
-                        default=REPOSITORY_ROOT / "data" / "selected_indices")
+    parser.add_argument("--reference-dir", type=Path, required=True,
+                        help="data/selected_indices under the downloaded paper artifacts")
     args = parser.parse_args()
 
     core, candidate, plan, _ = _load_selector_state(args.input)
-    selector_dir = REPOSITORY_ROOT / "protocols" / "selectors"
-    sys.path.insert(0, str(selector_dir))
-    from build_random_within_pool_local import select_random_within_plan
+    from mace.tools.subset_selection.build_random_within_pool_local import select_random_within_plan
 
     report: dict[str, object] = {
         "seed": PAPER_SEED,

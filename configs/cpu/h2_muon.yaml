@@ -1,0 +1,48 @@
+# Software integration test using analytical Lennard-Jones labels, not DFT.
+name: cpu_h2
+model: MACE
+device: cpu
+default_dtype: float64
+r_max: 3.0
+num_channels: 16
+max_L: 1
+num_interactions: 2
+correlation: 2
+radial_MLP: "[16, 16, 16]"
+E0s: "{1: 0.0}"
+energy_key: REF_energy
+forces_key: REF_forces
+loss: universal
+energy_weight: 1.0
+forces_weight: 1.0
+stress_weight: 0.0
+huber_delta: 0.01
+batch_size: 4
+valid_batch_size: 6
+num_workers: 0
+max_num_epochs: 2
+stage_two: true
+start_stage_two: 1
+swa_energy_weight: 10.0
+swa_forces_weight: 1.0
+swa_stress_weight: 0.0
+swa_lr: 0.00025
+ema: true
+ema_decay: 0.99
+scaling: rms_forces_scaling
+seed: 123
+optimizer: muon_hybrid
+muon_lr: 0.01
+muon_weight_decay: 5.0e-7
+muon_momentum: 0.95
+muon_nesterov: true
+muon_ns_steps: 5
+adamw_lr: 0.001
+adamw_weight_decay: 1.0e-6
+adamw_betas: [0.9, 0.999]
+adamw_eps: 1.0e-8
+keep_checkpoints: true
+save_all_checkpoints: true
+save_cpu: true
+plot: false
+plot_frequency: 0

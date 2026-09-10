@@ -2,6 +2,7 @@ from __future__ import annotations
 
 from pathlib import Path
 import json
+import hashlib
 import sys
 from types import SimpleNamespace
 
@@ -26,11 +27,10 @@ def test_split_is_deterministic_and_isolated():
 
 
 def test_49k_split_matches_accepted_validation_positions():
-    expected_path = Path(__file__).parent / "data" / "valid_indices_123.txt"
-    assert sha256_file(expected_path) == "e834b714576817334de50bc880c128d48922463edf479efdf10dd0cfaa14eae3"
-    expected = np.loadtxt(expected_path, dtype=np.int64)
     train, valid = deterministic_split(np.arange(49_000, dtype=np.int64), 123)
-    assert np.array_equal(valid, expected)
+    # The frozen reference file is distributed on Hugging Face, not in Git.
+    serialized = "".join(f"{int(value)}\r\n" for value in valid).encode("ascii")
+    assert hashlib.sha256(serialized).hexdigest() == "e834b714576817334de50bc880c128d48922463edf479efdf10dd0cfaa14eae3"
     assert train.size == 46_550 and valid.size == 2_450
 
 

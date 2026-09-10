@@ -1,39 +1,60 @@
-# Muon-MACE 中文快速开始
+# Muon-MACE 中文使用说明
 
-本仓库保留 MACE 0.3.15 原有的训练、预处理和评估入口，并加入论文实际使用的
-`SafeMuonWithAuxAdam` 与五臂选择协议；它不是另起炉灶的训练框架。
+本仓库按 MACE 原生路径组织：YAML 配置 → 训练 → 评估 → ASE。
+代码、配置和文档放 GitHub；数据、结果表和缓存放
+[Hugging Face](https://huggingface.co/datasets/shiqiao123/Muon-MACE-data)。
+模型权重通过独立的 Hugging Face 模型仓库发布，不提交到 Git。
 
-## 安装与检查
+## 安装与真实训练
 
-```bash
+使用 Python 3.11；mace-torch 与本项目共用 mace 命名空间，
+不要在同一环境同时安装。
+
+~~~bash
+git clone https://github.com/ShiQiaoL/Muon-MACE.git
+cd Muon-MACE
 python -m pip install -r requirements-cpu.txt
 python -m pip install --no-deps -e .
-mace_muon_protocol describe --json
+python examples/cpu_training/run.py --output-dir outputs/cpu_training
+~~~
+
+示例生成解析 Lennard-Jones 能量／力标签，执行 MACE 两阶段训练、
+断点续训、命令行评估、ASE 加载和力的有限差分检验。
+模型为 cpu_h2_stagetwo.model，验证结果为 metrics.json。
+这是软件测试，不是论文精度；每次使用空输出目录。
+
+GPU 用户先安装适合设备的 PyTorch，再执行：
+
+~~~bash
+python -m pip install -e ".[muon]"
+~~~
+
+用自己的数据时直接使用 mace_run_train --config；
+[训练文档](docs/TRAINING.md)说明输入和参数。
+CPU 示例与论文 200-epoch 配置放在不同目录。
+
+## 下载数据与复核
+
+~~~bash
+mace_muon_download --artifact paper --output-dir outputs/paper-artifacts
+mace_muon_download --artifact selector --output-dir outputs/selector-cache
+python tools/verify_paper_results.py --data-root outputs/paper-artifacts
+python tools/verify_selector_realization.py --input outputs/selector-cache \
+  --reference-dir outputs/paper-artifacts/data/selected_indices
+python figures/fig4_off24_selection_49k/plot.py --data-root outputs/paper-artifacts
+~~~
+
+下载器固定 Hugging Face 提交并核验 SHA-256。
+五臂比较使用同一 seed-123、label-aware pool；
+teacher checkpoint 的历史身份仍无法恢复，缓存可以复现选择结果。
+
+## 测试与来源
+
+~~~bash
 python -m pytest -q
-python tools/verify_paper_results.py
-python examples/cpu_tiny/run_example.py --output-dir outputs/cpu_tiny
-```
+python examples/cpu_optimizer_smoke.py
+~~~
 
-Muon 固定为 KellerJordan/Muon commit
-`6399c658d3c4a3356ba823fa6664b10e23871068`；程序不会自动改用
-`torch.optim.Muon`。
-
-## 五臂选择
-
-```bash
-mace_muon_protocol select --input /path/to/selector-cache \
-  --mode combined_80_20 --seed 123 --target-size 49000 \
-  --output-dir outputs/combined_80_20
-```
-
-模式为 `random_within_pool`、`representative_100_0`、`residual_0_100`、
-`combined_80_20`、`combined_50_50`。输出含索引、输入/输出哈希和 manifest。
-论文实现固定 seed 123、label-aware 300k pool 和 49k target；当前命令会拒绝
-把其他 seed/target 伪装成论文复现。
-
-精确重建依赖六个派生 cache，合计 207,573,905 bytes。它们以版本化 release
-附件发布：`https://github.com/ShiQiaoL/Muon-MACE/releases/download/v0.1.0/muon-mace-selector-cache-v0.1.0.zip`。
-ZIP 的 SHA-256 为
-`7aea8e19c79c13955957eee48d35f2fc18701cfc81b792a6fbe40c17ae638bf7`；源数据 DOI
-`10.17863/CAM.107498` 的权利元数据为 MIT。仓库同时附五组最终索引供核验。
-CPU tiny example 只验证程序行为，不是论文数值实验。
+前者包含 hybrid 和 AdamW 的真实训练测试，后者验证论文的八个矩阵
+和实际参数分组。保留的是实际研究快照，不直接替换为最新版 MACE。
+[上游差异](docs/UPSTREAM.md)与[模型发布状态](docs/MODELS.md)分别说明边界。

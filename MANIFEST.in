@@ -1,1 +1,4 @@
 include mace/py.typed
+recursive-include mace/calculators *.json
+include LICENSE LICENSE.md NOTICE
+recursive-include LICENSES *.txt *.md

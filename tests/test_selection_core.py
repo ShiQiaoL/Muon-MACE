@@ -1,14 +1,9 @@
 from __future__ import annotations
 
-import sys
-from pathlib import Path
-
 import numpy as np
 
 
-SELECTOR_DIR = Path(__file__).resolve().parents[1] / "protocols" / "selectors"
-sys.path.insert(0, str(SELECTOR_DIR))
-import selection_core as core
+from mace.tools.subset_selection import selection_core as core
 
 
 def test_largest_remainder_preserves_quota():
