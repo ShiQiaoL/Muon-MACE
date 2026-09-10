@@ -1,0 +1,14 @@
+{
+  "n_conformers": 7047,
+  "n_atoms": 27,
+  "dft_min_conformer_id": 6283,
+  "dft_min_dihedrals": [
+    179.0,
+    180.0,
+    221.0
+  ],
+  "dft_energy_range_ev": 0.7858886175563384,
+  "dft_barrier_height_kcal_mol": 18.123022869177017,
+  "energy_unit": "kcal/mol",
+  "relative_energy_anchor": "DFT-minimum conformer"
+}

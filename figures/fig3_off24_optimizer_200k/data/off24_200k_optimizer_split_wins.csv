@@ -1,0 +1,15 @@
+metric,config_type,optimizer,rmse_e_mev_per_atom,rmse_f_mev_per_a
+energy,DES370K Dimers,muon,0.850812033724996,
+energy,DES370K Monomers,muon,0.7346207662173895,
+energy,Dipeptides,muon,0.6402669274773731,
+energy,PubChem,muon,2.2712318742919604,
+energy,QMugs,muon,0.8516648700018504,
+energy,Solvated Amino Acids,muon,1.1238610661296373,
+energy,water,muon,0.713937513132889,
+force,DES370K Dimers,muon,,20.90091190604666
+force,DES370K Monomers,muon,,19.932591516877014
+force,Dipeptides,muon,,28.679965194666014
+force,PubChem,muon,,123.96710902581128
+force,QMugs,muon,,50.56151575499255
+force,Solvated Amino Acids,muon,,37.447085182880045
+force,water,muon,,23.37274497330114

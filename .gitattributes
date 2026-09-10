@@ -1,0 +1,8 @@
+* text=auto eol=lf
+# Frozen numerical inputs retain their original bytes on every platform.
+*.npy -text
+*.npz -text
+*.csv -text
+tests/data/valid_indices_123.txt -text
+*.png binary
+*.pdf binary

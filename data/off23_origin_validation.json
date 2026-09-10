@@ -1,0 +1,58 @@
+{
+  "checked_at": "2026-09-10T06:53:31.090311+00:00",
+  "official_doi": "https://doi.org/10.17863/CAM.107498",
+  "official_item": "https://www.repository.cam.ac.uk/items/d50227cd-194f-4ba4-aeb7-2643a69f025f",
+  "title": "Research data supporting \"MACE-OFF23\"",
+  "rights_metadata": [
+    {
+      "value": "MIT",
+      "language": null,
+      "authority": null,
+      "confidence": -1,
+      "place": 0
+    }
+  ],
+  "records": [
+    {
+      "name": "train_large_neut_no_bad_clean.tar.gz",
+      "download": "https://api.repository.cam.ac.uk/server/api/core/bitstreams/b185b5ab-91cf-489a-9302-63bfac42824a/content",
+      "official_size": 1619411395,
+      "official_checksum": {
+        "checkSumAlgorithm": "MD5",
+        "value": "882f32ecdfaf0065025f0f3cd8010d86"
+      },
+      "local_md5": "882f32ecdfaf0065025f0f3cd8010d86",
+      "archive_matches_official": true,
+      "xyz_members": [
+        {
+          "name": "train_large_neut_no_bad_clean.xyz",
+          "size": 4959843849,
+          "archive_xyz_sha256": "a51e4980b4996d26b4470739ea03938a0498a814975021450b703d51e1c3bc08",
+          "local_xyz_sha256": "a51e4980b4996d26b4470739ea03938a0498a814975021450b703d51e1c3bc08",
+          "identical": true
+        }
+      ]
+    },
+    {
+      "name": "test_large_neut_all.tar.gz",
+      "download": "https://api.repository.cam.ac.uk/server/api/core/bitstreams/cb8351dd-f09c-413f-921c-67a702a7f0c5/content",
+      "official_size": 85448756,
+      "official_checksum": {
+        "checkSumAlgorithm": "MD5",
+        "value": "bf1f7c7ff1714e6ac6af2cdc642a130a"
+      },
+      "local_md5": "bf1f7c7ff1714e6ac6af2cdc642a130a",
+      "archive_matches_official": true,
+      "xyz_members": [
+        {
+          "name": "test_large_neut_all.xyz",
+          "size": 261583315,
+          "archive_xyz_sha256": "c65a7fcf9140fb127ccc6cc7fce243ab5052665a8741516cde143592a319745e",
+          "local_xyz_sha256": "c65a7fcf9140fb127ccc6cc7fce243ab5052665a8741516cde143592a319745e",
+          "identical": true
+        }
+      ]
+    }
+  ],
+  "pass": true
+}

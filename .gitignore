@@ -1,0 +1,17 @@
+__pycache__/
+*.py[cod]
+.DS_Store
+*_byA.py
+*.bak_*
+*.egg-info/
+.pytest_cache/
+.venv/
+build/
+dist/
+outputs/
+figures/*/out/
+*.model
+*.pt
+*.h5
+*.xyz
+memory.md

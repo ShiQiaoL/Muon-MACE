@@ -1,0 +1,15 @@
+{
+  "schema_version": 1,
+  "candidate_pool_size": 300000,
+  "seed": 123,
+  "target_size": 49000,
+  "candidate_pool_is_label_aware": true,
+  "teacher_checkpoint_identity": "unknown from surviving provenance",
+  "arms": {
+    "combined_50_50": {"file": "combined_50_50.npy", "count": 49000, "sha256_file": "d020cd718f4c05203ba836b3438a7c2c8ab341adbde703959a564e55c96e2406", "sha256_int64_le": "cfcf4f28b11c35f666a3a4e37b75c5ad51948179661f9acb29453f51ddff5362"},
+    "combined_80_20": {"file": "combined_80_20.npy", "count": 49000, "sha256_file": "4045f5ee7714b02c7376629eb95fb4abba68d52f23f770a77a44dc9f4f6eb06d", "sha256_int64_le": "e4dfdbc9dae4f15fc3e005c519a96536f544671e60b1a9458e7272f5aef9d9f5"},
+    "random_within_pool": {"file": "random_within_pool.npy", "count": 49000, "sha256_file": "a24794cb08ccfcbb2c8b723d25354ee41489d7d227d98a310d211f945dce7e52", "sha256_int64_le": "af83a5e810d5df88c52cb3b59302918426283cd714b4afec19fa99d6f24e04c7"},
+    "representative_100_0": {"file": "representative_100_0.npy", "count": 49000, "sha256_file": "1c70537f9abd97f638eaa1b12b5f907a91a57329fc219cc24d1f6c38e7cda5ff", "sha256_int64_le": "d3232e45a9164655cf917cbd42c28d93d3e2d5c4446cc21c796715d943c14f9d"},
+    "residual_0_100": {"file": "residual_0_100.npy", "count": 49000, "sha256_file": "d8dc3e246ec3724f31bff81b1bd01f9b082f742937d8d1b6da132cfd80239613", "sha256_int64_le": "5ad451793ba019430ead1c7027867d028fcf22d31ece31000a6ec7cbbbe6c627"}
+  }
+}

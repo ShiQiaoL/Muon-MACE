@@ -1,0 +1,1071 @@
+{
+  "status": "PASS",
+  "scope": "Arithmetic, sample SD, rounding, and explicit percentage claims in Tables2-6 and associated text/replies; source numeric fields recomputed without relying on historical PASS labels",
+  "baseline": {
+    "energy": 1.7867766581604552,
+    "force": 105.79236286638462,
+    "training_count": 951005
+  },
+  "table2": [
+    {
+      "model": "25k_stage2",
+      "energy_mean": 7.509225935635534,
+      "energy_sd": 0.5979602053664219,
+      "force_mean": 173.40823864500135,
+      "force_sd": 6.138999377783943,
+      "energy_excess_percent": 320.26662377415016,
+      "force_excess_percent": 63.9137589393058,
+      "subset_fraction_percent": 2.6287979558467094
+    },
+    {
+      "model": "49k_stage2",
+      "energy_mean": 5.429386820325798,
+      "energy_sd": 0.04015974747074554,
+      "force_mean": 140.62680049974256,
+      "force_sd": 2.1380318211812948,
+      "energy_excess_percent": 203.86488403735518,
+      "force_excess_percent": 32.92717611133584,
+      "subset_fraction_percent": 5.152443993459551
+    },
+    {
+      "model": "100k_stage2",
+      "energy_mean": 2.95771947418421,
+      "energy_sd": 0.11775182418966987,
+      "force_mean": 119.85323418861279,
+      "force_sd": 0.5577867780354745,
+      "energy_excess_percent": 65.53380976161165,
+      "force_excess_percent": 13.291007915180986,
+      "subset_fraction_percent": 10.515191823386838
+    },
+    {
+      "model": "150k_stage2",
+      "energy_mean": 2.0656339282112426,
+      "energy_sd": 0.021174048761955694,
+      "force_mean": 114.67536561683364,
+      "force_sd": 0.2821437918850239,
+      "energy_excess_percent": 15.606722237902982,
+      "force_excess_percent": 8.39663895367213,
+      "subset_fraction_percent": 15.772787735080257
+    },
+    {
+      "model": "200k_stage2",
+      "energy_mean": 1.9306362326562818,
+      "energy_sd": 0.023987619429750633,
+      "force_mean": 111.85561662317134,
+      "force_sd": 0.30288595421616604,
+      "energy_excess_percent": 8.051346195888565,
+      "force_excess_percent": 5.731277374383437,
+      "subset_fraction_percent": 21.030383646773675
+    }
+  ],
+  "table3": [
+    {
+      "optimizer": "muon",
+      "energy_mean": 1.9306362326562818,
+      "energy_sd": 0.023987619429750633,
+      "force_mean": 111.85561662317134,
+      "force_sd": 0.30288595421616604,
+      "gpuh_mean": 79.03574074074074,
+      "gpuh_sd": 5.836949225433441
+    },
+    {
+      "optimizer": "adamw",
+      "energy_mean": 2.724939996783227,
+      "energy_sd": 0.2675454815128661,
+      "force_mean": 118.51755757459853,
+      "force_sd": 0.7014847385910066,
+      "gpuh_mean": 75.4925,
+      "gpuh_sd": 0.11402667816495404
+    },
+    {
+      "optimizer": "schedulefree",
+      "energy_mean": 3.6063204395410007,
+      "energy_sd": 0.1876760836289739,
+      "force_mean": 130.04975042649622,
+      "force_sd": 2.6488008478377973,
+      "gpuh_mean": 76.44333333333333,
+      "gpuh_sd": 0.6901772786218916
+    }
+  ],
+  "table4": [
+    {
+      "optimizer": "muon",
+      "allocated_gib": 32.25012683868408,
+      "reserved_gib": 40.123046875,
+      "seconds": 13.28645703125
+    },
+    {
+      "optimizer": "adamw",
+      "allocated_gib": 32.25012683868408,
+      "reserved_gib": 40.123046875,
+      "seconds": 6.89360107421875
+    },
+    {
+      "optimizer": "schedulefree",
+      "allocated_gib": 32.25012683868408,
+      "reserved_gib": 40.123046875,
+      "seconds": 14.92508984375
+    }
+  ],
+  "table5": {
+    "random_within_pool": {
+      "energy": 8.85652089340136,
+      "force": 142.7665528550896,
+      "gpuh": 19.86888888888889
+    },
+    "representative_100_0": {
+      "energy": 5.979122831879805,
+      "force": 165.84713332387517,
+      "gpuh": 18.69
+    },
+    "residual_0_100": {
+      "energy": 6.292496141952253,
+      "force": 143.52997035088228,
+      "gpuh": 17.749444444444446
+    },
+    "combined_80_20": {
+      "energy": 4.261148131005597,
+      "force": 138.95387407296195,
+      "gpuh": 18.463333333333335
+    },
+    "combined_50_50": {
+      "energy": 4.3259000208970075,
+      "force": 139.6482012840969,
+      "gpuh": 18.524722222222223
+    }
+  },
+  "table6": [
+    {
+      "optimizer": "adamw",
+      "mae_mean": 0.11529968741914874,
+      "mae_sd": 0.011674654564400488,
+      "span_mean": 0.21035162758210527,
+      "span_sd": 0.0695679574359452
+    },
+    {
+      "optimizer": "schedulefree",
+      "mae_mean": 0.12504547184480533,
+      "mae_sd": 0.007627963112345344,
+      "span_mean": 0.2538924030235445,
+      "span_sd": 0.050693314273047095
+    },
+    {
+      "optimizer": "muon",
+      "mae_mean": 0.12743402656581657,
+      "mae_sd": 0.010318224061443941,
+      "span_mean": 0.2837392025712416,
+      "span_sd": 0.052788984806562175
+    }
+  ],
+  "optimizer_percentages": {
+    "energy_improvement": 29.14940384245581,
+    "force_improvement": 5.621058253106471,
+    "GPUh_excess": 4.693500335451506
+  },
+  "five_arm_differences": {
+    "random_within_pool_minus_80_20_energy": {
+      "absolute": 4.595372762395763,
+      "percent": 51.886884451654055
+    },
+    "random_within_pool_minus_80_20_force": {
+      "absolute": 3.812678782127648,
+      "percent": 2.670568635216387
+    },
+    "combined_50_50_minus_80_20_energy": {
+      "absolute": 0.06475188989141056,
+      "percent": 1.4968420346890907
+    },
+    "combined_50_50_minus_80_20_force": {
+      "absolute": 0.6943272111349472,
+      "percent": 0.49719738940455444
+    }
+  },
+  "split_percentage_points": [
+    {
+      "family": "QMugs",
+      "metric": "energy",
+      "model_mean": 0.8516648700018504,
+      "reference": 0.842021632524702,
+      "percentage_points": 1.1452481865857012
+    },
+    {
+      "family": "DES370K Dimers",
+      "metric": "energy",
+      "model_mean": 0.850812033724996,
+      "reference": 0.9049975615745616,
+      "percentage_points": -5.987367275917377
+    },
+    {
+      "family": "DES370K Dimers",
+      "metric": "force",
+      "model_mean": 20.90091190604666,
+      "reference": 19.850918675813837,
+      "percentage_points": 5.289393641575502
+    },
+    {
+      "family": "PubChem",
+      "metric": "force",
+      "model_mean": 123.96710902581128,
+      "reference": 117.29108639383051,
+      "percentage_points": 5.691841415437615
+    },
+    {
+      "family": "Solvated Amino Acids",
+      "metric": "force",
+      "model_mean": 37.447085182880045,
+      "reference": 27.731778679398207,
+      "percentage_points": 35.0331171173643
+    },
+    {
+      "family": "water",
+      "metric": "force",
+      "model_mean": 23.37274497330114,
+      "reference": 18.506314626160158,
+      "percentage_points": 26.29605324153461
+    },
+    {
+      "family": "QMugs",
+      "metric": "force",
+      "model_mean": 50.561515754992556,
+      "reference": 41.64924551277029,
+      "percentage_points": 21.398395415085304
+    }
+  ],
+  "numeric_checks": [
+    {
+      "name": "Table2 25k_stage2 energy mean",
+      "unrounded": 7.509225935635534,
+      "rounded": "7.51",
+      "expected_text": "7.51",
+      "pass": true,
+      "location": "main-JMI.tex Table2"
+    },
+    {
+      "name": "Table2 25k_stage2 energy SD",
+      "unrounded": 0.5979602053664219,
+      "rounded": "0.60",
+      "expected_text": "0.60",
+      "pass": true,
+      "location": "main-JMI.tex Table2"
+    },
+    {
+      "name": "Table2 25k_stage2 force mean",
+      "unrounded": 173.40823864500135,
+      "rounded": "173.4",
+      "expected_text": "173.4",
+      "pass": true,
+      "location": "main-JMI.tex Table2"
+    },
+    {
+      "name": "Table2 25k_stage2 force SD",
+      "unrounded": 6.138999377783943,
+      "rounded": "6.1",
+      "expected_text": "6.1",
+      "pass": true,
+      "location": "main-JMI.tex Table2"
+    },
+    {
+      "name": "Table2 25k_stage2 energy excess %",
+      "unrounded": 320.26662377415016,
+      "rounded": "320",
+      "expected_text": "320",
+      "pass": true,
+      "location": "main-JMI.tex Table2"
+    },
+    {
+      "name": "Table2 25k_stage2 force excess %",
+      "unrounded": 63.9137589393058,
+      "rounded": "64",
+      "expected_text": "64",
+      "pass": true,
+      "location": "main-JMI.tex Table2"
+    },
+    {
+      "name": "Table2 49k_stage2 energy mean",
+      "unrounded": 5.429386820325798,
+      "rounded": "5.43",
+      "expected_text": "5.43",
+      "pass": true,
+      "location": "main-JMI.tex Table2"
+    },
+    {
+      "name": "Table2 49k_stage2 energy SD",
+      "unrounded": 0.04015974747074554,
+      "rounded": "0.04",
+      "expected_text": "0.04",
+      "pass": true,
+      "location": "main-JMI.tex Table2"
+    },
+    {
+      "name": "Table2 49k_stage2 force mean",
+      "unrounded": 140.62680049974256,
+      "rounded": "140.6",
+      "expected_text": "140.6",
+      "pass": true,
+      "location": "main-JMI.tex Table2"
+    },
+    {
+      "name": "Table2 49k_stage2 force SD",
+      "unrounded": 2.1380318211812948,
+      "rounded": "2.1",
+      "expected_text": "2.1",
+      "pass": true,
+      "location": "main-JMI.tex Table2"
+    },
+    {
+      "name": "Table2 49k_stage2 energy excess %",
+      "unrounded": 203.86488403735518,
+      "rounded": "204",
+      "expected_text": "204",
+      "pass": true,
+      "location": "main-JMI.tex Table2"
+    },
+    {
+      "name": "Table2 49k_stage2 force excess %",
+      "unrounded": 32.92717611133584,
+      "rounded": "33",
+      "expected_text": "33",
+      "pass": true,
+      "location": "main-JMI.tex Table2"
+    },
+    {
+      "name": "Table2 100k_stage2 energy mean",
+      "unrounded": 2.95771947418421,
+      "rounded": "2.96",
+      "expected_text": "2.96",
+      "pass": true,
+      "location": "main-JMI.tex Table2"
+    },
+    {
+      "name": "Table2 100k_stage2 energy SD",
+      "unrounded": 0.11775182418966987,
+      "rounded": "0.12",
+      "expected_text": "0.12",
+      "pass": true,
+      "location": "main-JMI.tex Table2"
+    },
+    {
+      "name": "Table2 100k_stage2 force mean",
+      "unrounded": 119.85323418861279,
+      "rounded": "119.9",
+      "expected_text": "119.9",
+      "pass": true,
+      "location": "main-JMI.tex Table2"
+    },
+    {
+      "name": "Table2 100k_stage2 force SD",
+      "unrounded": 0.5577867780354745,
+      "rounded": "0.6",
+      "expected_text": "0.6",
+      "pass": true,
+      "location": "main-JMI.tex Table2"
+    },
+    {
+      "name": "Table2 100k_stage2 energy excess %",
+      "unrounded": 65.53380976161165,
+      "rounded": "66",
+      "expected_text": "66",
+      "pass": true,
+      "location": "main-JMI.tex Table2"
+    },
+    {
+      "name": "Table2 100k_stage2 force excess %",
+      "unrounded": 13.291007915180986,
+      "rounded": "13",
+      "expected_text": "13",
+      "pass": true,
+      "location": "main-JMI.tex Table2"
+    },
+    {
+      "name": "Table2 150k_stage2 energy mean",
+      "unrounded": 2.0656339282112426,
+      "rounded": "2.07",
+      "expected_text": "2.07",
+      "pass": true,
+      "location": "main-JMI.tex Table2"
+    },
+    {
+      "name": "Table2 150k_stage2 energy SD",
+      "unrounded": 0.021174048761955694,
+      "rounded": "0.02",
+      "expected_text": "0.02",
+      "pass": true,
+      "location": "main-JMI.tex Table2"
+    },
+    {
+      "name": "Table2 150k_stage2 force mean",
+      "unrounded": 114.67536561683364,
+      "rounded": "114.7",
+      "expected_text": "114.7",
+      "pass": true,
+      "location": "main-JMI.tex Table2"
+    },
+    {
+      "name": "Table2 150k_stage2 force SD",
+      "unrounded": 0.2821437918850239,
+      "rounded": "0.3",
+      "expected_text": "0.3",
+      "pass": true,
+      "location": "main-JMI.tex Table2"
+    },
+    {
+      "name": "Table2 150k_stage2 energy excess %",
+      "unrounded": 15.606722237902982,
+      "rounded": "16",
+      "expected_text": "16",
+      "pass": true,
+      "location": "main-JMI.tex Table2"
+    },
+    {
+      "name": "Table2 150k_stage2 force excess %",
+      "unrounded": 8.39663895367213,
+      "rounded": "8",
+      "expected_text": "8",
+      "pass": true,
+      "location": "main-JMI.tex Table2"
+    },
+    {
+      "name": "Table2 200k_stage2 energy mean",
+      "unrounded": 1.9306362326562818,
+      "rounded": "1.93",
+      "expected_text": "1.93",
+      "pass": true,
+      "location": "main-JMI.tex Table2"
+    },
+    {
+      "name": "Table2 200k_stage2 energy SD",
+      "unrounded": 0.023987619429750633,
+      "rounded": "0.02",
+      "expected_text": "0.02",
+      "pass": true,
+      "location": "main-JMI.tex Table2"
+    },
+    {
+      "name": "Table2 200k_stage2 force mean",
+      "unrounded": 111.85561662317134,
+      "rounded": "111.9",
+      "expected_text": "111.9",
+      "pass": true,
+      "location": "main-JMI.tex Table2"
+    },
+    {
+      "name": "Table2 200k_stage2 force SD",
+      "unrounded": 0.30288595421616604,
+      "rounded": "0.3",
+      "expected_text": "0.3",
+      "pass": true,
+      "location": "main-JMI.tex Table2"
+    },
+    {
+      "name": "Table2 200k_stage2 energy excess %",
+      "unrounded": 8.051346195888565,
+      "rounded": "8",
+      "expected_text": "8",
+      "pass": true,
+      "location": "main-JMI.tex Table2"
+    },
+    {
+      "name": "Table2 200k_stage2 force excess %",
+      "unrounded": 5.731277374383437,
+      "rounded": "6",
+      "expected_text": "6",
+      "pass": true,
+      "location": "main-JMI.tex Table2"
+    },
+    {
+      "name": "Table3 muon energy mean",
+      "unrounded": 1.9306362326562818,
+      "rounded": "1.93",
+      "expected_text": "1.93",
+      "pass": true,
+      "location": "main-JMI.tex Table3"
+    },
+    {
+      "name": "Table3 muon energy SD",
+      "unrounded": 0.023987619429750633,
+      "rounded": "0.02",
+      "expected_text": "0.02",
+      "pass": true,
+      "location": "main-JMI.tex Table3"
+    },
+    {
+      "name": "Table3 muon force mean",
+      "unrounded": 111.85561662317134,
+      "rounded": "111.9",
+      "expected_text": "111.9",
+      "pass": true,
+      "location": "main-JMI.tex Table3"
+    },
+    {
+      "name": "Table3 muon force SD",
+      "unrounded": 0.30288595421616604,
+      "rounded": "0.3",
+      "expected_text": "0.3",
+      "pass": true,
+      "location": "main-JMI.tex Table3"
+    },
+    {
+      "name": "Table3 muon GPUh mean",
+      "unrounded": 79.03574074074074,
+      "rounded": "79.0",
+      "expected_text": "79.0",
+      "pass": true,
+      "location": "main-JMI.tex Table3"
+    },
+    {
+      "name": "Table3 muon GPUh SD",
+      "unrounded": 5.836949225433441,
+      "rounded": "5.8",
+      "expected_text": "5.8",
+      "pass": true,
+      "location": "main-JMI.tex Table3"
+    },
+    {
+      "name": "Table3 adamw energy mean",
+      "unrounded": 2.724939996783227,
+      "rounded": "2.72",
+      "expected_text": "2.72",
+      "pass": true,
+      "location": "main-JMI.tex Table3"
+    },
+    {
+      "name": "Table3 adamw energy SD",
+      "unrounded": 0.2675454815128661,
+      "rounded": "0.27",
+      "expected_text": "0.27",
+      "pass": true,
+      "location": "main-JMI.tex Table3"
+    },
+    {
+      "name": "Table3 adamw force mean",
+      "unrounded": 118.51755757459853,
+      "rounded": "118.5",
+      "expected_text": "118.5",
+      "pass": true,
+      "location": "main-JMI.tex Table3"
+    },
+    {
+      "name": "Table3 adamw force SD",
+      "unrounded": 0.7014847385910066,
+      "rounded": "0.7",
+      "expected_text": "0.7",
+      "pass": true,
+      "location": "main-JMI.tex Table3"
+    },
+    {
+      "name": "Table3 adamw GPUh mean",
+      "unrounded": 75.4925,
+      "rounded": "75.5",
+      "expected_text": "75.5",
+      "pass": true,
+      "location": "main-JMI.tex Table3"
+    },
+    {
+      "name": "Table3 adamw GPUh SD",
+      "unrounded": 0.11402667816495404,
+      "rounded": "0.1",
+      "expected_text": "0.1",
+      "pass": true,
+      "location": "main-JMI.tex Table3"
+    },
+    {
+      "name": "Table3 schedulefree energy mean",
+      "unrounded": 3.6063204395410007,
+      "rounded": "3.61",
+      "expected_text": "3.61",
+      "pass": true,
+      "location": "main-JMI.tex Table3"
+    },
+    {
+      "name": "Table3 schedulefree energy SD",
+      "unrounded": 0.1876760836289739,
+      "rounded": "0.19",
+      "expected_text": "0.19",
+      "pass": true,
+      "location": "main-JMI.tex Table3"
+    },
+    {
+      "name": "Table3 schedulefree force mean",
+      "unrounded": 130.04975042649622,
+      "rounded": "130.0",
+      "expected_text": "130.0",
+      "pass": true,
+      "location": "main-JMI.tex Table3"
+    },
+    {
+      "name": "Table3 schedulefree force SD",
+      "unrounded": 2.6488008478377973,
+      "rounded": "2.6",
+      "expected_text": "2.6",
+      "pass": true,
+      "location": "main-JMI.tex Table3"
+    },
+    {
+      "name": "Table3 schedulefree GPUh mean",
+      "unrounded": 76.44333333333333,
+      "rounded": "76.4",
+      "expected_text": "76.4",
+      "pass": true,
+      "location": "main-JMI.tex Table3"
+    },
+    {
+      "name": "Table3 schedulefree GPUh SD",
+      "unrounded": 0.6901772786218916,
+      "rounded": "0.7",
+      "expected_text": "0.7",
+      "pass": true,
+      "location": "main-JMI.tex Table3"
+    },
+    {
+      "name": "200k energy improvement %",
+      "unrounded": 29.14940384245581,
+      "rounded": "29.15",
+      "expected_text": "29.15",
+      "pass": true,
+      "location": "main-JMI.tex Table3/Section3.2; response R1.2/R1.3"
+    },
+    {
+      "name": "200k force improvement %",
+      "unrounded": 5.621058253106471,
+      "rounded": "5.62",
+      "expected_text": "5.62",
+      "pass": true,
+      "location": "main-JMI.tex Table3/Section3.2; response R1.2/R1.3"
+    },
+    {
+      "name": "200k GPUh excess %",
+      "unrounded": 4.693500335451506,
+      "rounded": "4.69",
+      "expected_text": "4.69",
+      "pass": true,
+      "location": "main-JMI.tex Table3/Section3.2; response R1.2/R1.3"
+    },
+    {
+      "name": "Table3 energy improvement rounded %",
+      "unrounded": 29.14940384245581,
+      "rounded": "29",
+      "expected_text": "29",
+      "pass": true,
+      "location": "main-JMI.tex Table3/Section3.2; response R1.2/R1.3"
+    },
+    {
+      "name": "Table3 force improvement rounded %",
+      "unrounded": 5.621058253106471,
+      "rounded": "6",
+      "expected_text": "6",
+      "pass": true,
+      "location": "main-JMI.tex Table3/Section3.2; response R1.2/R1.3"
+    },
+    {
+      "name": "ScheduleFree energy excess over AdamW %",
+      "unrounded": 32.34494865201572,
+      "rounded": "32",
+      "expected_text": "32",
+      "pass": true,
+      "location": "main-JMI.tex Table3/Section3.2; response R1.2/R1.3"
+    },
+    {
+      "name": "ScheduleFree force excess over AdamW %",
+      "unrounded": 9.730366612254038,
+      "rounded": "10",
+      "expected_text": "10",
+      "pass": true,
+      "location": "main-JMI.tex Table3/Section3.2; response R1.2/R1.3"
+    },
+    {
+      "name": "Table4 muon allocated GiB",
+      "unrounded": 32.25012683868408,
+      "rounded": "32.2501",
+      "expected_text": "32.2501",
+      "pass": true,
+      "location": "Table4 and R1.3"
+    },
+    {
+      "name": "Table4 muon reserved GiB",
+      "unrounded": 40.123046875,
+      "rounded": "40.1230",
+      "expected_text": "40.1230",
+      "pass": true,
+      "location": "Table4 and R1.3"
+    },
+    {
+      "name": "Table4 muon seconds",
+      "unrounded": 13.28645703125,
+      "rounded": "13.286",
+      "expected_text": "13.286",
+      "pass": true,
+      "location": "Table4 and R1.3"
+    },
+    {
+      "name": "Table4 adamw allocated GiB",
+      "unrounded": 32.25012683868408,
+      "rounded": "32.2501",
+      "expected_text": "32.2501",
+      "pass": true,
+      "location": "Table4 and R1.3"
+    },
+    {
+      "name": "Table4 adamw reserved GiB",
+      "unrounded": 40.123046875,
+      "rounded": "40.1230",
+      "expected_text": "40.1230",
+      "pass": true,
+      "location": "Table4 and R1.3"
+    },
+    {
+      "name": "Table4 adamw seconds",
+      "unrounded": 6.89360107421875,
+      "rounded": "6.894",
+      "expected_text": "6.894",
+      "pass": true,
+      "location": "Table4 and R1.3"
+    },
+    {
+      "name": "Table4 schedulefree allocated GiB",
+      "unrounded": 32.25012683868408,
+      "rounded": "32.2501",
+      "expected_text": "32.2501",
+      "pass": true,
+      "location": "Table4 and R1.3"
+    },
+    {
+      "name": "Table4 schedulefree reserved GiB",
+      "unrounded": 40.123046875,
+      "rounded": "40.1230",
+      "expected_text": "40.1230",
+      "pass": true,
+      "location": "Table4 and R1.3"
+    },
+    {
+      "name": "Table4 schedulefree seconds",
+      "unrounded": 14.92508984375,
+      "rounded": "14.925",
+      "expected_text": "14.925",
+      "pass": true,
+      "location": "Table4 and R1.3"
+    },
+    {
+      "name": "Table5 random_within_pool energy",
+      "unrounded": 8.85652089340136,
+      "rounded": "8.8565",
+      "expected_text": "8.8565",
+      "pass": true,
+      "location": "Table5 and R1.4"
+    },
+    {
+      "name": "Table5 random_within_pool force",
+      "unrounded": 142.7665528550896,
+      "rounded": "142.7666",
+      "expected_text": "142.7666",
+      "pass": true,
+      "location": "Table5 and R1.4"
+    },
+    {
+      "name": "Table5 random_within_pool GPUh",
+      "unrounded": 19.86888888888889,
+      "rounded": "19.8689",
+      "expected_text": "19.8689",
+      "pass": true,
+      "location": "Table5 and R1.4"
+    },
+    {
+      "name": "Table5 representative_100_0 energy",
+      "unrounded": 5.979122831879805,
+      "rounded": "5.9791",
+      "expected_text": "5.9791",
+      "pass": true,
+      "location": "Table5 and R1.4"
+    },
+    {
+      "name": "Table5 representative_100_0 force",
+      "unrounded": 165.84713332387517,
+      "rounded": "165.8471",
+      "expected_text": "165.8471",
+      "pass": true,
+      "location": "Table5 and R1.4"
+    },
+    {
+      "name": "Table5 representative_100_0 GPUh",
+      "unrounded": 18.69,
+      "rounded": "18.6900",
+      "expected_text": "18.6900",
+      "pass": true,
+      "location": "Table5 and R1.4"
+    },
+    {
+      "name": "Table5 residual_0_100 energy",
+      "unrounded": 6.292496141952253,
+      "rounded": "6.2925",
+      "expected_text": "6.2925",
+      "pass": true,
+      "location": "Table5 and R1.4"
+    },
+    {
+      "name": "Table5 residual_0_100 force",
+      "unrounded": 143.52997035088228,
+      "rounded": "143.5300",
+      "expected_text": "143.5300",
+      "pass": true,
+      "location": "Table5 and R1.4"
+    },
+    {
+      "name": "Table5 residual_0_100 GPUh",
+      "unrounded": 17.749444444444446,
+      "rounded": "17.7494",
+      "expected_text": "17.7494",
+      "pass": true,
+      "location": "Table5 and R1.4"
+    },
+    {
+      "name": "Table5 combined_80_20 energy",
+      "unrounded": 4.261148131005597,
+      "rounded": "4.2611",
+      "expected_text": "4.2611",
+      "pass": true,
+      "location": "Table5 and R1.4"
+    },
+    {
+      "name": "Table5 combined_80_20 force",
+      "unrounded": 138.95387407296195,
+      "rounded": "138.9539",
+      "expected_text": "138.9539",
+      "pass": true,
+      "location": "Table5 and R1.4"
+    },
+    {
+      "name": "Table5 combined_80_20 GPUh",
+      "unrounded": 18.463333333333335,
+      "rounded": "18.4633",
+      "expected_text": "18.4633",
+      "pass": true,
+      "location": "Table5 and R1.4"
+    },
+    {
+      "name": "Table5 combined_50_50 energy",
+      "unrounded": 4.3259000208970075,
+      "rounded": "4.3259",
+      "expected_text": "4.3259",
+      "pass": true,
+      "location": "Table5 and R1.4"
+    },
+    {
+      "name": "Table5 combined_50_50 force",
+      "unrounded": 139.6482012840969,
+      "rounded": "139.6482",
+      "expected_text": "139.6482",
+      "pass": true,
+      "location": "Table5 and R1.4"
+    },
+    {
+      "name": "Table5 combined_50_50 GPUh",
+      "unrounded": 18.524722222222223,
+      "rounded": "18.5247",
+      "expected_text": "18.5247",
+      "pass": true,
+      "location": "Table5 and R1.4"
+    },
+    {
+      "name": "random_within_pool_minus_80_20_energy",
+      "unrounded": 4.595372762395763,
+      "rounded": "4.5954",
+      "expected_text": "4.5954",
+      "pass": true,
+      "location": "Section3.2/Conclusions/R1.4"
+    },
+    {
+      "name": "random_within_pool_minus_80_20_energy percent",
+      "unrounded": 51.886884451654055,
+      "rounded": "51.89",
+      "expected_text": "51.89",
+      "pass": true,
+      "location": "Section3.2"
+    },
+    {
+      "name": "random_within_pool_minus_80_20_force",
+      "unrounded": 3.812678782127648,
+      "rounded": "3.8127",
+      "expected_text": "3.8127",
+      "pass": true,
+      "location": "Section3.2/Conclusions/R1.4"
+    },
+    {
+      "name": "random_within_pool_minus_80_20_force percent",
+      "unrounded": 2.670568635216387,
+      "rounded": "2.67",
+      "expected_text": "2.67",
+      "pass": true,
+      "location": "Section3.2"
+    },
+    {
+      "name": "combined_50_50_minus_80_20_energy",
+      "unrounded": 0.06475188989141056,
+      "rounded": "0.0648",
+      "expected_text": "0.0648",
+      "pass": true,
+      "location": "Section3.2/Conclusions/R1.4"
+    },
+    {
+      "name": "combined_50_50_minus_80_20_force",
+      "unrounded": 0.6943272111349472,
+      "rounded": "0.6943",
+      "expected_text": "0.6943",
+      "pass": true,
+      "location": "Section3.2/Conclusions/R1.4"
+    },
+    {
+      "name": "EO11 QMugs energy percentage points",
+      "unrounded": 1.1452481865857012,
+      "rounded": "1",
+      "expected_text": "1",
+      "pass": true,
+      "location": "Section3.3; EO11 for first four"
+    },
+    {
+      "name": "EO11 DES370K Dimers energy percentage points",
+      "unrounded": -5.987367275917377,
+      "rounded": "-6",
+      "expected_text": "-6",
+      "pass": true,
+      "location": "Section3.3; EO11 for first four"
+    },
+    {
+      "name": "EO11 DES370K Dimers force percentage points",
+      "unrounded": 5.289393641575502,
+      "rounded": "5",
+      "expected_text": "5",
+      "pass": true,
+      "location": "Section3.3; EO11 for first four"
+    },
+    {
+      "name": "EO11 PubChem force percentage points",
+      "unrounded": 5.691841415437615,
+      "rounded": "6",
+      "expected_text": "6",
+      "pass": true,
+      "location": "Section3.3; EO11 for first four"
+    },
+    {
+      "name": "EO11 Solvated Amino Acids force percentage points",
+      "unrounded": 35.0331171173643,
+      "rounded": "35",
+      "expected_text": "35",
+      "pass": true,
+      "location": "Section3.3; EO11 for first four"
+    },
+    {
+      "name": "EO11 water force percentage points",
+      "unrounded": 26.29605324153461,
+      "rounded": "26",
+      "expected_text": "26",
+      "pass": true,
+      "location": "Section3.3; EO11 for first four"
+    },
+    {
+      "name": "EO11 QMugs force percentage points",
+      "unrounded": 21.398395415085304,
+      "rounded": "21",
+      "expected_text": "21",
+      "pass": true,
+      "location": "Section3.3; EO11 for first four"
+    },
+    {
+      "name": "Table6 adamw relative MAE",
+      "unrounded": 0.11529968741914874,
+      "rounded": "0.12",
+      "expected_text": "0.12",
+      "pass": true,
+      "location": "Table6"
+    },
+    {
+      "name": "Table6 adamw relative SD",
+      "unrounded": 0.011674654564400488,
+      "rounded": "0.01",
+      "expected_text": "0.01",
+      "pass": true,
+      "location": "Table6"
+    },
+    {
+      "name": "Table6 adamw span error",
+      "unrounded": 0.21035162758210527,
+      "rounded": "0.21",
+      "expected_text": "0.21",
+      "pass": true,
+      "location": "Table6"
+    },
+    {
+      "name": "Table6 adamw span SD",
+      "unrounded": 0.0695679574359452,
+      "rounded": "0.07",
+      "expected_text": "0.07",
+      "pass": true,
+      "location": "Table6"
+    },
+    {
+      "name": "Table6 schedulefree relative MAE",
+      "unrounded": 0.12504547184480533,
+      "rounded": "0.13",
+      "expected_text": "0.13",
+      "pass": true,
+      "location": "Table6"
+    },
+    {
+      "name": "Table6 schedulefree relative SD",
+      "unrounded": 0.007627963112345344,
+      "rounded": "0.01",
+      "expected_text": "0.01",
+      "pass": true,
+      "location": "Table6"
+    },
+    {
+      "name": "Table6 schedulefree span error",
+      "unrounded": 0.2538924030235445,
+      "rounded": "0.25",
+      "expected_text": "0.25",
+      "pass": true,
+      "location": "Table6"
+    },
+    {
+      "name": "Table6 schedulefree span SD",
+      "unrounded": 0.050693314273047095,
+      "rounded": "0.05",
+      "expected_text": "0.05",
+      "pass": true,
+      "location": "Table6"
+    },
+    {
+      "name": "Table6 muon relative MAE",
+      "unrounded": 0.12743402656581657,
+      "rounded": "0.13",
+      "expected_text": "0.13",
+      "pass": true,
+      "location": "Table6"
+    },
+    {
+      "name": "Table6 muon relative SD",
+      "unrounded": 0.010318224061443941,
+      "rounded": "0.01",
+      "expected_text": "0.01",
+      "pass": true,
+      "location": "Table6"
+    },
+    {
+      "name": "Table6 muon span error",
+      "unrounded": 0.2837392025712416,
+      "rounded": "0.28",
+      "expected_text": "0.28",
+      "pass": true,
+      "location": "Table6"
+    },
+    {
+      "name": "Table6 muon span SD",
+      "unrounded": 0.052788984806562175,
+      "rounded": "0.05",
+      "expected_text": "0.05",
+      "pass": true,
+      "location": "Table6"
+    }
+  ],
+  "numeric_failures": [],
+  "wording_issues": [],
+  "limitations": "This is an offline arithmetic audit of accepted stored metric fields, not a fresh model evaluation or a new scheduler/scientific acceptance; R1.5 per-conformer recalculation remains separately documented."
+}

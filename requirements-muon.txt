@@ -1,0 +1,2 @@
+# Paper optimizer dependency.  Do not replace this immutable commit with torch.optim.Muon.
+muon-optimizer @ git+https://github.com/KellerJordan/Muon.git@6399c658d3c4a3356ba823fa6664b10e23871068

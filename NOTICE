@@ -1,0 +1,18 @@
+Muon-MACE retains and modifies MACE 0.3.15 code under the MIT License.
+The unmodified upstream license is preserved in LICENSES/MACE-LICENSE.md.
+Upstream project: https://github.com/ACEsuit/mace
+
+The paper protocol requires MuonWithAuxAdam from KellerJordan/Muon at commit
+6399c658d3c4a3356ba823fa6664b10e23871068. It is an external dependency and
+is not vendored here. That project is also MIT-licensed:
+https://github.com/KellerJordan/Muon
+
+No pretrained model weights, raw OFF24/3BPA structures, private logs, or
+credentials are distributed in this repository.
+
+The frozen 3BPA reference columns derive from davkovacs/BOTNet-datasets at
+commit 29e6d467317e4b5967b7ea5cbee54de953fa0d45, MIT licensed, Copyright
+(c) 2022 davkovacs. The original license is preserved in
+LICENSES/BOTNet-datasets-LICENSE.txt. Associated paper DOI:
+10.1021/acs.jctc.1c00647. This license is independent of the Cambridge
+MACE-OFF23 data rights metadata.

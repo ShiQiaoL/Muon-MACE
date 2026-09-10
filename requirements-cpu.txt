@@ -1,0 +1,25 @@
+--extra-index-url https://download.pytorch.org/whl/cpu
+# CPU environment validated on Python 3.11.15.
+torch==2.5.1
+e3nn==0.4.4
+numpy==2.4.6
+opt_einsum==3.4.0
+ase==3.29.0
+torch-ema==0.3
+prettytable==3.18.0
+matscipy==1.2.0
+h5py==3.16.0
+torchmetrics==1.9.0
+python-hostlist==2.3.0
+configargparse==1.7.5
+GitPython==3.1.59
+PyYAML==6.0.3
+tqdm==4.70.0
+lmdb==2.3.0
+orjson==3.12.0
+matplotlib==3.11.1
+pandas==3.0.3
+scipy==1.17.1
+scikit-learn==1.9.0
+pytest==9.1.1
+muon-optimizer @ git+https://github.com/KellerJordan/Muon.git@6399c658d3c4a3356ba823fa6664b10e23871068
