@@ -2,7 +2,7 @@
 # Frozen numerical inputs retain their original bytes on every platform.
 *.npy -text
 *.npz -text
-*.csv -text
-tests/data/valid_indices_123.txt -text
+*.csv -text whitespace=blank-at-eol,blank-at-eof,space-before-tab,cr-at-eol
+tests/data/valid_indices_123.txt -text whitespace=blank-at-eol,blank-at-eof,space-before-tab,cr-at-eol
 *.png binary
 *.pdf binary
