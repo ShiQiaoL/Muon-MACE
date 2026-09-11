@@ -104,8 +104,17 @@ pickle-based model serialization.
 
 GitHub contains source, tests, configurations, scripts and documentation.
 [Muon-MACE-data](https://huggingface.co/datasets/shiqiao123/Muon-MACE-data)
-contains selected indices, selector caches, result tables and figure data.
-Downloads pin a dataset commit and verify SHA-256:
+contains 52 individually accessible files in browsable directories:
+[selection inputs and indices](https://huggingface.co/datasets/shiqiao123/Muon-MACE-data/tree/main/selection),
+[result tables](https://huggingface.co/datasets/shiqiao123/Muon-MACE-data/tree/main/results),
+and [figure data](https://huggingface.co/datasets/shiqiao123/Muon-MACE-data/tree/main/figures).
+The dataset card includes a data dictionary, per-directory guides and four
+table previews. Raw source archives remain at their official data providers.
+
+The downloader (version 0.2.1+) fetches individual files, not ZIPs. It pins a
+dataset commit and manifest hash, verifies every file's size and SHA-256,
+and reuses verified local files. Its output paths remain compatible with the
+reproduction scripts:
 
 ~~~bash
 mace_muon_download --artifact paper --output-dir outputs/paper-artifacts

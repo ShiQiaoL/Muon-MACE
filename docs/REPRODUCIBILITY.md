@@ -2,17 +2,50 @@
 
 Numerical artifacts are hosted on
 [Hugging Face](https://huggingface.co/datasets/shiqiao123/Muon-MACE-data).
-Code 0.2.0 pins dataset commit c10dd8e36c6cc6040d90ef0636c2c459a4ef1ff8
-and verifies archive SHA-256 values.
+Code 0.2.1 pins dataset commit 095d9c3cb34dd033f34f55726a7094a45e0e2d4c
+and manifest SHA-256
+86907c98d5e99d707e01e3eed38f8d91ba3292b253fd53515498c0424c8d5843.
+Each file is downloaded directly and checked against its recorded size and
+SHA-256. Verified local files are reused; conflicting files are not overwritten.
 
 ~~~bash
 mace_muon_download --artifact paper --output-dir outputs/paper-artifacts
 mace_muon_download --artifact selector --output-dir outputs/selector-cache
 ~~~
 
-The paper bundle preserves 46 original files and directory names. The
-selector ZIP is byte-identical to the original v0.1.0 asset. Numerical values
-are unchanged by this hosting migration.
+The paper group contains 46 original files and the selector group contains
+six NumPy arrays. All 52 files are byte-identical to the previous release.
+No ZIP is needed. The manifest's local_path field maps the online browsing
+layout to the historical paths expected by the plotting and verification code:
+
+| Hugging Face directory | Download group | Local destination beneath output-dir |
+|---|---|---|
+| selection/cache/ | selector | Array basenames directly in output-dir |
+| selection/indices/ | paper | data/selected_indices/ |
+| results/ | paper | results/paper/ |
+| figures/NAME/ | paper | figures/NAME/data/ |
+| splits/ | paper | tests/data/ |
+| provenance/*.json in manifest | paper | data/ |
+
+For browsing or independent analysis, clone the native data tree with Git LFS:
+
+~~~bash
+git lfs install
+git clone https://huggingface.co/datasets/shiqiao123/Muon-MACE-data
+cd Muon-MACE-data
+git checkout 095d9c3cb34dd033f34f55726a7094a45e0e2d4c
+git lfs pull
+~~~
+
+A native clone uses the online layout above. Use the verified downloader when
+running the unchanged reproduction scripts below. The dataset's
+[README](https://huggingface.co/datasets/shiqiao123/Muon-MACE-data),
+[data dictionary](https://huggingface.co/datasets/shiqiao123/Muon-MACE-data/blob/main/DATA_DICTIONARY.md)
+and [catalog](https://huggingface.co/datasets/shiqiao123/Muon-MACE-data/blob/main/catalog.json)
+document units, index spaces, exact columns and array dimensions.
+
+Version 0.2.0's pinned ZIP links remain available at the old dataset commit;
+the ZIPs are absent from the current tree. No history was rewritten.
 
 ## Exact five-arm reconstruction
 

@@ -2,6 +2,10 @@
 
 These are the actual plotting programs; accepted numeric inputs are downloaded
 from Hugging Face using `mace_muon_download --artifact paper --output-dir outputs/paper-artifacts`.
+Browse the original numeric files in the
+[Hugging Face figure directories](https://huggingface.co/datasets/shiqiao123/Muon-MACE-data/tree/main/figures).
+The downloader fetches each file separately and restores the historical
+`figures/NAME/data/` paths; a native data Git clone has `figures/NAME/` instead.
 Historical source-directory names are retained; their current
 manuscript mapping is `fig2_off24_scaling` -> Figure 1,
 `fig3_off24_optimizer_200k` -> Figure 2, `fig4_off24_selection_49k` -> Figure 3,

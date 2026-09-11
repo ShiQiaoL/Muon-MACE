@@ -2,8 +2,10 @@
 
 The two evaluated data families have independent origins and licenses.
 Numerical/provenance JSON files referenced below reside in the Hugging Face
-paper-artifact bundle under their original `data/` paths; they are not tracked
-in the code repository. See `docs/REPRODUCIBILITY.md` for verified download.
+[provenance directory](https://huggingface.co/datasets/shiqiao123/Muon-MACE-data/tree/main/provenance).
+The verified paper download maps them to their original local `data/` paths;
+they are not tracked in the code repository. See
+[reproduction](../docs/REPRODUCIBILITY.md) for download instructions.
 
 - The available 951,005-record molecular benchmark corpus is byte-identical
   to the Cambridge item “Research data supporting MACE-OFF23”, DOI

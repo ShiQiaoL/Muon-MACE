@@ -31,18 +31,20 @@ training data because the OFF24 reference describes added SPICE2 data.
 hash mismatches, ignores the test archive's AppleDouble `._*.xyz` member, and
 extracts only the expected basename.
 
-The six derived files are suitable for a separately versioned release
-attachment with this DOI, source hashes, and the repository's MIT attribution;
-they are kept out of Git because of their 207,573,905-byte combined size. MACE-OFF model
-weights remain under a separate Academic Software License and are not part of
-that attachment. The hashes above cannot replace the actual files.
+The six derived files are published individually in the Hugging Face
+[selection/cache directory](https://huggingface.co/datasets/shiqiao123/Muon-MACE-data/tree/main/selection/cache),
+with this DOI, source hashes and MIT attribution. NumPy payloads are versioned
+there using Git LFS; they are not tracked in the GitHub code tree.
+`mace_muon_download --artifact selector --output-dir outputs/selector-cache`
+downloads the six files directly with the checksums above. The dataset
+[manifest](https://huggingface.co/datasets/shiqiao123/Muon-MACE-data/blob/main/manifest.json)
+and [reproduction guide](../docs/REPRODUCIBILITY.md) record the immutable version.
+MACE-OFF model weights remain under a separate Academic Software License and
+are not part of this dataset.
 
-Hugging Face mirror of the unchanged v0.1.0 cache:
-`https://huggingface.co/datasets/shiqiao123/Muon-MACE-data/resolve/c10dd8e36c6cc6040d90ef0636c2c459a4ef1ff8/muon-mace-selector-cache-v0.1.0.zip`
-(119,833,749 bytes; SHA-256
-`7aea8e19c79c13955957eee48d35f2fc18701cfc81b792a6fbe40c17ae638bf7`).
-
-The five accepted output-index arrays are included in the Hugging Face paper
-bundle under `data/selected_indices/` with a public manifest. They contain integer record
+The five accepted output-index arrays are published in
+[selection/indices](https://huggingface.co/datasets/shiqiao123/Muon-MACE-data/tree/main/selection/indices)
+with their original manifest. The paper download group places these files
+under `data/selected_indices/` locally. They contain integer record
 identifiers only; they do not contain structures, energies, forces, or teacher
 predictions.

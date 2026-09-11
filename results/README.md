@@ -1,8 +1,11 @@
 # Frozen paper results
 
-The Hugging Face paper bundle's `results/paper/` contains selected CSV/JSON tables copied from the accepted
+The Hugging Face [results directory](https://huggingface.co/datasets/shiqiao123/Muon-MACE-data/tree/main/results)
+contains selected CSV/JSON tables copied from the accepted
 `paper-muon-analysis` outputs. `numeric_acceptance.json` is the sanitized
-104-field arithmetic acceptance record. `python tools/verify_paper_results.py --data-root outputs/paper-artifacts`
+104-field arithmetic acceptance record. The verified paper download places
+the tables in `results/paper/` locally and this acceptance record in `data/`.
+`python tools/verify_paper_results.py --data-root outputs/paper-artifacts`
 independently recomputes means, sample standard deviations, corpus fractions,
 and comparison percentages from the public per-seed rows, then checks stored
 summary tables.
@@ -24,7 +27,7 @@ The 7,047 ordered 3BPA reference energies and dihedrals match
 `29e6d467317e4b5967b7ea5cbee54de953fa0d45` with zero maximum difference.
 That dataset is separately MIT licensed (Copyright (c) 2022 davkovacs), with
 paper DOI `10.1021/acs.jctc.1c00647`; see
-`data/3bpa_origin_validation.json` in the downloaded bundle and `LICENSES/BOTNet-datasets-LICENSE.txt` in this repository.
+`data/3bpa_origin_validation.json` in the downloaded paper files and `LICENSES/BOTNet-datasets-LICENSE.txt` in this repository.
 
 No raw structures, checkpoints, private run paths, scheduler logs, or job IDs
 are included.

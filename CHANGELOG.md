@@ -1,5 +1,15 @@
 # Changelog
 
+## 0.2.1
+
+- Publish all 52 scientific data files as native Hugging Face directories using
+  Git and Git LFS, preserving every data-file byte and the old pinned history.
+- Add bilingual dataset guides, per-directory READMEs, a data dictionary,
+  machine-readable catalog and four table-viewer configurations.
+- Download individual files from an immutable dataset commit with manifest
+  and per-file integrity checks; preserve existing local reproduction paths.
+- Test safe path handling, integrity failures, conflict protection and reuse.
+
 ## 0.2.0
 
 - Reorganize use around MACE's YAML training, evaluation and ASE interfaces.
